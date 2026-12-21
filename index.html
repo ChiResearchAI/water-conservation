@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marina Coast water-use objective</title>
+<meta name="claude:search" content="A one-page data exhibit on Marina Coast Water District's urban water use objective under California's conservation regulation, built from the State's published annual report data. It shows use against the objective, a statewide comparison, how the margin changes as the standards tighten, landscape-area method, CII classification progress and real water loss. Black and white with a mint headline band, bar charts with table views and source notes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#191919);--ink:light-dark(#111111,#efefef);--ink2:light-dark(#555555,#a6a6a6);--rule:light-dark(#e3e3e3,#333333);--mint:light-dark(#b8f5d0,#123826);--mintink:light-dark(#0b2a19,#b8f5d0);--ctx:light-dark(#a8a8a8,#5c5c5c);--hi:light-dark(#257de0,#338ced);--panel:light-dark(#f6f6f6,#222222)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Space Grotesk",Inter,sans-serif}
+h1{font-size:clamp(28px,3.6vw,42px);line-height:1.05;margin:0 0 16px;font-weight:700}
+h2{font-size:clamp(22px,2.6vw,28px);line-height:1.15;margin:0 0 10px}
+p{max-width:68ch;margin:0 0 12px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.scroll{overflow-x:auto;display:flex;gap:18px;white-space:nowrap;padding:12px 0;font-size:14px}
+.scroll a{color:var(--ink2);flex:none}
+header .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0}
+.field{background:var(--mint);color:var(--mintink);padding:36px 28px 32px}
+.chartside{padding:36px 0 28px 28px}
+.big{font-size:clamp(56px,9vw,104px);line-height:1;font-weight:700;margin:6px 0}
+.kicker{font-size:15px;margin:0 0 4px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.stats div{border-top:2px solid currentColor;padding-top:8px;font-size:14px}
+.stats b{display:block;font:700 26px/1.1 "Space Grotesk",sans-serif}
+section{border-top:1px solid var(--rule);padding:40px 0}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;align-items:start}
+.note{font-size:14px;color:var(--ink2)}
+.label{font-size:13px;color:var(--ink2)}
+/* histogram */
+.hist{display:flex;align-items:flex-end;gap:2px;height:220px;border-bottom:1px solid var(--ink2);position:relative;margin-top:28px}
+.hist i{flex:1;background:var(--ctx);border-radius:4px 4px 0 0;position:relative}
+.hist i.me{background:var(--hi)}
+.hist i:hover{outline:2px solid var(--ink)}
+.ref{position:absolute;bottom:0;top:-22px;border-left:1.5px dashed var(--ink);font-size:12px;padding-left:4px;white-space:nowrap;pointer-events:none}
+.axis{display:flex;justify-content:space-between;font-size:12px;color:var(--ink2);margin-top:4px}
+/* bars */
+.rows{display:grid;gap:10px;margin-top:14px}
+.row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:12px;align-items:center;font-size:14px}
+.track{position:relative;height:26px}
+.bar{height:100%;background:var(--ink);border-radius:0 4px 4px 0;display:flex;align-items:center}
+.bar.hi{background:var(--hi)}
+.bar.ctx{background:var(--ctx)}
+.track .v{position:absolute;top:3px;font-size:13px;white-space:nowrap}
+.mark{position:absolute;top:-6px;bottom:-6px;border-left:2px solid var(--hi)}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--ink2);margin-top:12px}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.meter{height:30px;background:var(--panel);border-radius:4px;position:relative;margin:14px 0 6px;overflow:hidden}
+.meter b{position:absolute;left:0;top:0;bottom:0;background:var(--hi);border-radius:4px 0 0 4px}
+.meter i{position:absolute;top:0;bottom:0;border-left:2px dashed var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{background:var(--panel);padding:22px;border-radius:6px}
+.card h3{margin:0 0 8px;font:600 15px/1.3 Inter,sans-serif;color:var(--ink2)}
+details{margin-top:14px;font-size:14px}
+summary{cursor:pointer;color:var(--ink2);min-height:44px;display:flex;align-items:center}
+summary:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;border-radius:4px;opacity:0;transition:opacity .1s;max-width:260px;z-index:9}
+footer{border-top:1px solid var(--rule);padding:28px 0 48px;font-size:13px;color:var(--ink2)}
+ol.src{padding-left:20px;font-size:14px}ol.src li{margin-bottom:6px}
+a{color:inherit}
+@media(max-width:860px){header .wrap,.two,.cards{grid-template-columns:minmax(0,1fr)}.chartside{padding:28px 0}.field{margin:0 -20px;padding:28px 20px}}
+@media(max-width:600px){table{font-size:13px}.stats{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr)}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){#tip{transition:none}}
+@media(forced-colors:active){.hist i,.bar,.meter b{forced-color-adjust:none;border:1px solid CanvasText}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+<div class="wrap">
+ <div class="field">
+  <p class="kicker">Marina Coast Water District, FY2024-25 (State-published report data)</p>
+  <h1>Marina Coast used 82.4% of its water-use objective. Tighter standards shrink that margin, and one data method moved more water than the margin holds.</h1>
+  <div class="stats">
+   <div><b>179.8 MG</b>margin under the FY2024-25 objective (552 AF)</div>
+   <div><b>142.2 MG</b>swing in excluded landscape irrigation, FY2023-24 to FY2024-25</div>
+   <div><b>286 of 789</b>CII accounts classified; all due by June 30, 2027</div>
+  </div>
+ </div>
+ <div class="chartside">
+  <h2>Below the statewide median, with room to spare today</h2>
+  <p class="note">Use as a share of objective, FY2024-25, 379 urban retail suppliers reporting both values. Each bar counts suppliers in a 5-point band; the end bars include suppliers beyond 40% and 130%.</p>
+  <div class="hist" id="hist" role="img" aria-label="Histogram of 379 suppliers' use-to-objective ratios. Marina Coast at 82.4 percent; statewide median 89.3 percent; 20.6 percent of suppliers above 100 percent."></div>
+  <div class="axis" style="position:relative;height:18px"><span style="position:absolute;left:0">40%</span><span style="position:absolute;left:66.7%;transform:translateX(-50%)">100%</span><span style="position:absolute;right:0">130%</span></div>
+  <div class="legend"><span style="--c:var(--hi)">Band holding Marina Coast (82.4%)</span><span style="--c:var(--ctx)">Other suppliers</span></div>
+  <p class="note" style="margin-top:10px">29.3% of suppliers had a lower ratio than Marina Coast; 20.6% were above their objective.</p>
+  <details><summary>Show as a table</summary><div class="scroll" style="display:block"><table id="histtab"><thead><tr><th>Use as % of objective</th><th class="n">Suppliers</th></tr></thead><tbody></tbody></table></div></details>
+ </div>
+</div>
+<div class="wrap"><nav class="scroll" aria-label="Sections"><a href="#standards">Tightening standards</a><a href="#landscape">Landscape method</a><a href="#cii">CII classification</a><a href="#loss">Water loss</a><a href="#finding">The finding</a><a href="#limits">Limits</a><a href="#sources">Sources</a></nav></div>
+</header>
+
+<main class="wrap">
+<section id="standards">
+ <div class="two">
+  <div>
+   <h2>At today's use, the margin falls from 552 AF to 72 AF under the 2035 standards and 29 AF under 2040's</h2>
+   <p>The bars show what the objective would be if population and use stayed at FY2024-25 levels and only the State's adopted standards changed. This is arithmetic of the standards, not a forecast: growth, weather, new landscapes and the District's own programs will all move the real numbers.</p>
+   <p class="note">Indoor: 47 gallons per person per day from 2025, 42 from 2030. Residential outdoor landscape efficiency factor: 0.80 through June 30, 2035, 0.63 from July 1, 2035, 0.55 from July 1, 2040. The CII landscape and water-loss budgets are held at their FY2024-25 values (see the note under the chart).</p>
+  </div>
+  <div>
+   <div class="rows" id="scen"></div>
+   <p class="note" style="margin-top:8px">Bars show the margin between the objective and FY2024-25 objective-relevant use (839.6 MG), in acre-feet.</p>
+   <p class="note" style="margin-top:12px">The CII landscape budget equals actual deliveries through June 30, 2028. From the report covering FY2028-29 it is calculated from measured landscape area at a factor of 0.80, then 0.63 from July 1, 2035 and 0.45 from July 1, 2040. Marina Coast has not yet published those areas, so the 2035 and 2040 rows will move once they are measured.</p>
+   <details><summary>Show as a table</summary><div class="scroll" style="display:block"><table class="stack" id="scentab"><thead><tr><th>Standards applied</th><th class="n">Objective (MG)</th><th class="n">Use (MG)</th><th class="n">Margin (MG)</th><th class="n">Margin (AF)</th><th class="n">Use as % of objective</th></tr></thead><tbody></tbody></table></div></details>
+  </div>
+ </div>
+</section>
+
+<section id="landscape">
+ <div class="two">
+  <div>
+   <h2>One method choice moved more water than the 2025 standard's margin</h2>
+   <p>Irrigation of residential landscapes that the State's landscape-area measurement missed is subtracted from objective-relevant use. Marina Coast reported 163.1 MG of it for FY2023-24, 23% of residential potable use, and 20.9 MG for FY2024-25, 2.9%. The District's FY2024-25 comment states that the reported volume "is derived from residential DIMs that were not included within the Department's LAM."</p>
+   <p>The 142.2 MG difference is larger than the 123.3 MG margin a full year at 47 GPCD would leave. Only 16 of 380 suppliers reported any of this exclusion in FY2024-25, at a median of 2% of residential use.</p>
+  </div>
+  <div>
+   <div class="rows" id="lam"></div>
+   <details><summary>Show as a table</summary><div class="scroll" style="display:block"><table><thead><tr><th>Item</th><th class="n">MG</th></tr></thead><tbody id="lamtab"></tbody></table></div></details>
+  </div>
+ </div>
+</section>
+
+<section id="cii">
+ <div class="two">
+  <div>
+   <h2>CII classification: 503 accounts to go before June 30, 2027</h2>
+   <p>The regulation requires every commercial, industrial and institutional account to be classified by June 30, 2027, shown in the January 1, 2028 report. Marina Coast reported 279 of 731 for FY2023-24 and 286 of 789 for FY2024-25. The FY2024-25 comment says "Currently, 93 connections have been classified," so the count needs one definition before it is reported again.</p>
+   <p class="note">Statewide, the median supplier had classified 32.5% of accounts in FY2024-25, and 25.9% of 355 suppliers had reached 95% or more. The large-landscape identification under section 973(a)(2) reports 0 accounts identified, with the District noting the work is in progress.</p>
+  </div>
+  <div>
+   <div class="label">Share of CII accounts classified, FY2024-25</div>
+   <div class="meter" role="img" aria-label="Marina Coast 36.2 percent classified; statewide median 32.5 percent; requirement 100 percent by June 30, 2027"><b style="width:36.2%"></b><i style="left:32.5%"></i></div>
+   <div class="axis"><span>0%</span><span>100% required by June 30, 2027</span></div>
+   <div class="legend"><span style="--c:var(--hi)">Marina Coast, 36.2% (286 of 789)</span><span style="--c:var(--ink)">Dashed line: statewide median, 32.5%</span></div>
+   <div class="cards" style="margin-top:22px">
+    <div class="card"><h3>Classified in FY2024-25 over FY2023-24</h3><div class="big" style="font-size:44px">+7</div><p class="note">279 to 286 accounts</p></div>
+    <div class="card"><h3>Still to classify</h3><div class="big" style="font-size:44px">503</div><p class="note">accounts, against the June 30, 2027 deadline</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section id="loss">
+ <div class="two">
+  <div>
+   <h2>Real water loss fell from above its budget to about half of it</h2>
+   <p>Reported real water loss was 72.2 MG in FY2023-24 against a 57.0 MG budget, and 33.8 MG in FY2024-25 against 61.5 MG. Compliance with the water-loss standard begins January 1, 2028. The District's comments state that it is investigating the State's derivation of its standard and reserves the right to engage the State on it.</p>
+  </div>
+  <div>
+   <div class="rows" id="wl"></div>
+   <div class="legend"><span style="--c:var(--ink)">Reported real water loss</span><span style="--c:var(--hi)">Budget (vertical mark)</span></div>
+   <details><summary>Show as a table</summary><div class="scroll" style="display:block"><table><thead><tr><th>Year</th><th class="n">Loss (MG)</th><th class="n">Budget (MG)</th></tr></thead><tbody><tr><td>FY2023-24</td><td class="n">72.2</td><td class="n">57.0</td></tr><tr><td>FY2024-25</td><td class="n">33.8</td><td class="n">61.5</td></tr></tbody></table></div></details>
+  </div>
+ </div>
+</section>
+
+<section id="finding">
+ <h2>The finding, written twice</h2>
+ <div class="cards">
+  <div class="card"><h3>For the Board</h3><p>Marina Coast is well inside its water-use objective today. As the State's standards tighten toward 2035 and 2040, that cushion shrinks to a few dozen acre-feet at current use. One piece of data, how irrigation of residential landscapes outside the State's measurement is counted, moved reported use by more than that 2025 margin in a single year. The plan should settle that method and finish classifying commercial accounts, a June 2027 requirement, before sizing programs against a margin the District can defend.</p></div>
+  <div class="card"><h3>For staff</h3><p>In Phase 1, document one method for residential irrigation outside the State's landscape-area measurement and apply it to FY2023-24 and FY2024-25, so the 163.1 MG and 20.9 MG figures can be reconciled. Fix one definition of a classified CII account, reconcile 286 with the 93 in the FY2024-25 comment, and set a monthly pace for the remaining 503 accounts. Start measuring CII dedicated-meter landscape area now, because it sets the CII landscape budget from the FY2028-29 report. Then test program options against the 2030, 2035 and 2040 margins.</p></div>
+ </div>
+</section>
+
+<section id="limits">
+ <h2>What this exhibit can and cannot show</h2>
+ <p>All figures come from the State's compiled report data as submitted by suppliers; nothing here comes from District billing records. The scenarios hold FY2024-25 population (38,377), objective-relevant use, the CII landscape budget and the water-loss budget constant, and scale the whole residential outdoor budget by the change in the efficiency factor. Special landscape areas and new-construction areas, where present, would change less. The FY2024-25 objective mixes half a year at the earlier indoor standard with half a year at 47 GPCD, which is why the full-year row is lower. Variances and the alternative compliance pathways are not modeled; the District's reports state that it anticipates using the variance process. The statewide comparison includes every supplier with a positive objective and positive use in FY2024-25. Conversions use 325,851 gallons per acre-foot; MG is million gallons.</p>
+</section>
+
+<section id="sources">
+ <h2>Sources and data currency</h2>
+ <ol class="src">
+  <li>California Department of Water Resources and State Water Resources Control Board, "Urban Water Use Objectives - Compiled Report Data," data.ca.gov. Tables used: objective, actual water use, residential indoor and outdoor budgets, CII classification, dedicated irrigation meters and in-lieu technologies, reported real water loss, real water loss budget. FY2024-25 resources updated June 3, 2026; FY2023-24 and FY2024-25 are the latest years published. Marina Coast Water District organization ID 1547.</li>
+  <li>State Water Resources Control Board, "Making Conservation a California Way of Life" regulation, Cal. Code Regs., tit. 23, section 965 and following, and the Board's regulation FAQ (August 2025) for standard dates and efficiency factors.</li>
+  <li>Marina Coast Water District's own comments are quoted from the comment fields of the same compiled report data.</li>
+ </ol>
+</section>
+</main>
+<footer><div class="wrap">Prepared by CHIRESEARCH TECHNOLOGIES, LLC from public State data, December 2026. Every figure can be reproduced from the sources listed above.</div></footer>
+<div id="tip" role="status" aria-live="polite"></div>
+<script>
+{
+const $=s=>document.querySelector(s),tip=$('#tip');
+const show=(e,t)=>{tip.textContent=t;tip.style.opacity=1;const x=Math.min(e.clientX+14,innerWidth-270);tip.style.left=x+'px';tip.style.top=(e.clientY+14)+'px'};
+const hide=()=>tip.style.opacity=0;
+const bind=root=>root.querySelectorAll('[data-t]').forEach(el=>{el.addEventListener('pointermove',e=>show(e,el.dataset.t));el.addEventListener('pointerleave',hide);el.tabIndex=0;el.addEventListener('focus',()=>{const r=el.getBoundingClientRect();show({clientX:r.left,clientY:r.top-40},el.dataset.t)});el.addEventListener('blur',hide)});
+const f1=n=>n.toLocaleString('en-US',{minimumFractionDigits:1,maximumFractionDigits:1});
+
+const hist=[[.40,6,'Under 45% (4 of them below 40%)'],[.45,0],[.50,1],[.55,3],[.60,10],[.65,18],[.70,22],[.75,31],[.80,44],[.85,62],[.90,48],[.95,56],[1.00,20],[1.05,17],[1.10,10],[1.15,9],[1.20,6],[1.25,16,'125% or more (12 of them at 130% or above)']];
+const max=Math.max(...hist.map(h=>h[1]));
+const lab=h=>h[2]||`${Math.round(h[0]*100)}% to under ${Math.round(h[0]*100+5)}%`;
+const H=$('#hist');
+H.innerHTML=hist.map(h=>`<i class="${h[0]===.80?'me':''}" style="height:${h[1]/max*100}%" data-t="${lab(h)}: ${h[1]} suppliers${h[0]===.80?' (includes Marina Coast, 82.4%)':''}"></i>`).join('')
+ +`<span class="ref" style="left:${(0.893-0.40)/0.90*100}%">Median 89.3%</span><span class="ref" style="left:${(1.0-0.40)/0.90*100}%;top:-4px;border-left-style:solid"></span>`;
+bind(H);
+$('#histtab tbody').innerHTML=hist.map(h=>`<tr><td>${lab(h)}</td><td class="n">${h[1]}</td></tr>`).join('');
+
+const sc=[['FY2024-25 as reported',1019.4,179.8,552,82.4],['Full year at 47 GPCD',962.9,123.3,378,87.2],['2030: indoor 42 GPCD',892.9,53.3,163,94.0],['2035: + residential outdoor 0.63',863.1,23.5,72,97.3],['2040: + residential outdoor 0.55',849.1,9.5,29,98.9]];
+const use=839.6,top=1050;
+$('#scen').innerHTML=sc.map((s,i)=>`<div class="row"><span>${s[0]}</span><div class="track" data-t="${s[0]}: objective ${f1(s[1])} MG; margin ${f1(s[2])} MG (${s[3]} AF); use is ${f1(s[4])}% of objective"><div class="bar ${i?'':'hi'}" style="width:${s[3]/640*100}%"></div><span class="v" style="left:calc(${s[3]/640*100}% + 6px)">${s[3]} AF</span></div></div>`).join('');
+bind($('#scen'));
+$('#scentab tbody').innerHTML=sc.map(s=>`<tr><td>${s[0]}</td><td class="n">${f1(s[1])}</td><td class="n">${f1(use)}</td><td class="n">${f1(s[2])}</td><td class="n">${s[3]}</td><td class="n">${f1(s[4])}%</td></tr>`).join('');
+
+const lam=[['Excluded irrigation, FY2023-24',163.1,'ink'],['Excluded irrigation, FY2024-25',20.9,'ink'],['Margin at a full year of 47 GPCD',123.3,'hi']];
+$('#lam').innerHTML=lam.map(l=>`<div class="row"><span>${l[0]}</span><div class="track" data-t="${l[0]}: ${f1(l[1])} MG"><div class="bar ${l[2]==='hi'?'hi':''}" style="width:${l[1]/180*100}%"></div><span class="v" style="left:calc(${l[1]/180*100}% + 6px)">${f1(l[1])} MG</span></div></div>`).join('');
+bind($('#lam'));
+$('#lamtab').innerHTML=lam.map(l=>`<tr><td>${l[0]}</td><td class="n">${f1(l[1])}</td></tr>`).join('');
+
+const wl=[['FY2023-24',72.2,57.0],['FY2024-25',33.8,61.5]];
+$('#wl').innerHTML=wl.map(w=>`<div class="row"><span>${w[0]}</span><div class="track" data-t="${w[0]}: loss ${f1(w[1])} MG, budget ${f1(w[2])} MG"><div class="bar" style="width:${w[1]/110*100}%"></div><span class="mark" style="left:${w[2]/110*100}%"></span><span class="v" style="left:calc(${Math.max(w[1],w[2])/110*100}% + 6px)">${f1(w[1])} of ${f1(w[2])} MG</span></div></div>`).join('');
+bind($('#wl'));
+}
+</script>
+</body>
+</html>
